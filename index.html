@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muskmallow Dairy</title>
+<meta name="theme-color" content="#f6b3d0">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game">
+  <section id="stage" aria-label="Dairy">
+    <div id="milk" aria-hidden="true"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 10 Q25 0 50 10 T100 10 T150 10 T200 10 T250 10 T300 10 T350 10 T400 10 V20 H0Z"/></svg></div>
+    <header id="score">
+      <h1 id="title"></h1>
+      <p id="count">0</p>
+      <p id="rate"></p>
+    </header>
+    <div id="clickzone">
+      <button id="clicker" type="button"><img src="assets/bottle.svg" alt="" draggable="false"></button>
+    </div>
+    <button id="flower" type="button" aria-label="Lucky flower, tap for a bonus" hidden><img src="assets/flower.svg" alt="" draggable="false"></button>
+    <div id="guide">
+      <button id="tip" type="button"><img alt="" draggable="false"></button>
+      <p id="speech" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="panel" aria-label="Shop and gallery">
+    <nav id="tabs" role="tablist">
+      <button role="tab" id="tab-helpers" aria-controls="view-helpers" data-tab="helpers">Helpers</button>
+      <button role="tab" id="tab-upgrades" aria-controls="view-upgrades" data-tab="upgrades">Upgrades<span class="badge" id="badge-upgrades" hidden></span></button>
+      <button role="tab" id="tab-gallery" aria-controls="view-gallery" data-tab="gallery">Gallery<span class="badge" id="badge-gallery" hidden></span></button>
+      <button role="tab" id="tab-more" aria-controls="view-more" data-tab="more">More</button>
+    </nav>
+    <div id="views">
+      <div class="view" role="tabpanel" id="view-helpers" aria-labelledby="tab-helpers">
+        <div id="amounts" role="group" aria-label="How many to hire at once">
+          <span>Hire</span>
+          <button type="button" data-amount="1">1</button>
+          <button type="button" data-amount="10">10</button>
+          <button type="button" data-amount="max">Max</button>
+        </div>
+        <ul id="helpers" class="rows"></ul>
+      </div>
+      <div class="view" role="tabpanel" id="view-upgrades" aria-labelledby="tab-upgrades">
+        <ul id="upgrades" class="rows"></ul>
+        <p id="no-upgrades" class="note">Nothing new right now. Hire more helpers to unlock upgrades.</p>
+      </div>
+      <div class="view" role="tabpanel" id="view-gallery" aria-labelledby="tab-gallery">
+        <p id="next-scene" class="note"></p>
+        <ul id="gallery"></ul>
+      </div>
+      <div class="view" role="tabpanel" id="view-more" aria-labelledby="tab-more">
+        <section class="block">
+          <h2>Bloom</h2>
+          <p id="bloom-info"></p>
+          <button type="button" class="big" id="bloom">Bloom</button>
+        </section>
+        <section class="block">
+          <h2>Stats</h2>
+          <dl id="stats"></dl>
+        </section>
+        <section class="block">
+          <h2>Settings</h2>
+          <label class="check"><input type="checkbox" id="sound"> Sound effects</label>
+        </section>
+        <section class="block">
+          <h2>Save</h2>
+          <p>The game saves by itself in this browser. To move to another device, copy your save code and load it there.</p>
+          <textarea id="code" rows="3" aria-label="Save code" placeholder="Paste a save code here" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+          <p id="save-msg" role="status"></p>
+          <div class="btns">
+            <button type="button" id="export">Copy save code</button>
+            <button type="button" id="import">Load save code</button>
+            <button type="button" id="wipe" class="quiet">Erase save</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="scene" aria-labelledby="scene-title">
+  <div id="scene-art"></div>
+  <h2 id="scene-title"></h2>
+  <p id="scene-text"></p>
+  <button type="button" class="big" data-close>Close</button>
+</dialog>
+<dialog id="ask" aria-labelledby="ask-title">
+  <h2 id="ask-title"></h2>
+  <p id="ask-text"></p>
+  <div class="btns">
+    <button type="button" class="big" id="ask-yes"></button>
+    <button type="button" class="quiet" data-close>Cancel</button>
+  </div>
+</dialog>
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

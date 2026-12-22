@@ -1,0 +1,12 @@
+{
+  "name": "Muskmallow Dairy",
+  "short_name": "Dairy",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6b3d0",
+  "theme_color": "#f6b3d0",
+  "icons": [
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
